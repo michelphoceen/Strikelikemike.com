@@ -210,7 +210,6 @@ footer a { color: var(--gold); }
     <a href="#home" class="logo">STRIKELIKEMIKE<span>THE ART OF ANALYSIS</span></a>
     <nav aria-label="Main navigation">
       <a href="#home">HOME</a>
-      <a href="#free">FREE PICKS</a>
       <a href="#vip">VIP RESULTS</a>
       <a href="#bookmakers">BOOKMAKERS</a>
       <a href="#theory">BETTING THEORY</a>
@@ -234,8 +233,8 @@ footer a { color: var(--gold); }
     <div class="container">
       <div class="section-heading">
         <div class="kicker">OPEN TO EVERYONE</div>
-        <h2>TODAY'S FREE PICKS</h2>
-        <p>Free selections are published here ahead of kick-off. Check the status for the final outcome.</p>
+        <h2>LATEST 20 FREE PICKS</h2>
+        <p>The 20 most recent free selections, including their latest results and current status.</p>
       </div>
       <div class="card pick-card">
         <h3>FREE SELECTIONS</h3>
@@ -245,26 +244,8 @@ footer a { color: var(--gold); }
             <tbody id="free-current-body"><tr><td colspan="7" class="empty">Loading free selections…</td></tr></tbody>
           </table>
         </div>
-        <p class="table-note">Only selections not yet settled are shown in this section.</p>
-        <a href="#free-archive" class="archive">VIEW FREE PICKS ARCHIVE →</a>
+        <p class="table-note">The latest 20 selections are displayed, whether pending or completed.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="statistics" id="free-statistics">
-    <div class="container">
-      <div class="section-heading">
-        <div class="kicker">PERFORMANCE TRACKING</div>
-        <h2>FREE PICKS STATISTICS</h2>
-        <p>Transparent performance figures calculated in our Google Sheets tracker.</p>
-      </div>
-      <div class="stat-grid">
-        <div class="stat"><strong id="free-stat-success">—</strong><span>Success Rate</span></div>
-        <div class="stat"><strong id="free-stat-roi">—</strong><span>Yield / ROI</span></div>
-        <div class="stat"><strong id="free-stat-odds">—</strong><span>Average Odds</span></div>
-        <div class="stat"><strong id="free-stat-stake">—</strong><span>Average Stake</span></div>
-      </div>
-      <a class="archive" href="#free-archive">EXPLORE FREE ARCHIVE →</a>
     </div>
   </section>
 
@@ -357,20 +338,6 @@ footer a { color: var(--gold); }
         <div class="card"><h3>Capital Management</h3><p>Understand bankroll management, stakes and risk.</p></div>
         <div class="card"><h3>Basics of Betting</h3><p>Explore odds, probability and essential terminology.</p></div>
         <div class="card"><h3>Betting Strategies</h3><p>Educational material about Martingale, Labouchere and Fibonacci.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="free-archive">
-    <div class="container">
-      <div class="section-heading"><h2>FREE PICKS ARCHIVE</h2><p>Historical free selections and final results.</p></div>
-      <div class="card pick-card">
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>DATE</th><th>LEAGUE</th><th>GAME</th><th>PICK</th><th>ODDS</th><th>RESULT</th><th>STATUS</th></tr></thead>
-            <tbody id="free-archive-body"><tr><td colspan="7" class="empty">Loading free picks archive…</td></tr></tbody>
-          </table>
-        </div>
       </div>
     </div>
   </section>
@@ -632,10 +599,6 @@ function statisticDisplay(table, label, columnIndex, kind) {
 
 function renderStatistics(table) {
   const mappings = [
-    ['free-stat-success', 'Success Rate', 1, 'percent'],
-    ['free-stat-roi', 'ROI', 1, 'percent'],
-    ['free-stat-odds', 'Average Odds', 1, 'odds'],
-    ['free-stat-stake', 'Average Stake', 1, 'stake'],
     ['vip-stat-success', 'Success Rate', 2, 'percent'],
     ['vip-stat-roi', 'ROI', 2, 'percent'],
     ['vip-stat-odds', 'Average Odds', 2, 'odds'],
@@ -682,15 +645,14 @@ async function refreshAllData() {
 
   if (results[0].status === 'fulfilled') {
     const freeRows = mapPickRows(results[0].value);
-    const activeFree = freeRows.filter((row) => !FINAL_STATUSES.has(row.statusKey));
-    const archivedFree = sortNewestFirst(freeRows.filter((row) => FINAL_STATUSES.has(row.statusKey)));
-    renderPickTable('free-current-body', activeFree, 'No free selections are currently published. Please check back soon.');
-    renderPickTable('free-archive-body', archivedFree, 'No completed free picks are available yet.');
+    // Google Sheets rows are maintained in chronological order; reverse them
+    // to show the newest entries first, regardless of their result status.
+    const latestFree = sortNewestFirst(freeRows).slice(0, 20);
+    renderPickTable('free-current-body', latestFree, 'No free selections are currently published. Please check back soon.');
     successCount++;
   } else {
     errors.push(`FREE PICKS: ${results[0].reason.message || 'Unable to load'}`);
     showSectionError('free-current-body', 'Free selections are temporarily unavailable. Please try again later.');
-    showSectionError('free-archive-body', 'The free picks archive is temporarily unavailable.');
   }
 
   if (results[1].status === 'fulfilled') {
@@ -712,7 +674,7 @@ async function refreshAllData() {
     successCount++;
   } else {
     errors.push(`STATISTICS: ${results[2].reason.message || 'Unable to load'}`);
-    ['free-stat-success','free-stat-roi','free-stat-odds','free-stat-stake','vip-stat-success','vip-stat-roi','vip-stat-odds','vip-stat-stake']
+    ['vip-stat-success','vip-stat-roi','vip-stat-odds','vip-stat-stake']
       .forEach((id) => { $(id).textContent = '—'; });
   }
 
