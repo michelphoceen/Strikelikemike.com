@@ -3,200 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101b35">
-<meta name="description" content="StrikeLikeMike – Football betting insights, free picks, VIP results, transparent performance statistics and betting education.">
+<meta name="theme-color" content="#080f20">
+<meta name="description" content="StrikeLikeMike – football betting insights, free picks, transparent VIP results, performance statistics and betting education.">
 <title>StrikeLikeMike | Premium Football Betting Insights</title>
-
+<link rel="preload" as="image" href="assets/stadium-hero.webp">
 <style>
 :root {
-  --navy: #101b35;
-  --deep: #080f20;
-  --panel: #14213c;
-  --panel2: #192947;
-  --gold: #d6bc83;
-  --gold-light: #ead9ae;
-  --ivory: #f2efe8;
-  --muted: #aab5c8;
-  --line: rgba(214,188,131,.22);
-  --success: #a8c9bd;
-  --danger: #e2a2a2;
-  --info: #9fb6db;
+  --navy:#101b35; --deep:#080f20; --panel:#14213c; --panel2:#192947;
+  --gold:#d6bc83; --gold-light:#ead9ae; --ivory:#f2efe8; --muted:#aab5c8;
+  --line:rgba(214,188,131,.22); --success:#a8c9bd; --danger:#e2a2a2; --info:#9fb6db;
+  --shadow:0 18px 48px rgba(0,0,0,.24);
 }
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:125px}
+body{background:var(--deep);color:var(--ivory);font-family:Arial,Helvetica,sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+img{max-width:100%;display:block}
+.container{width:min(1160px,91%);margin:auto}
+.announcement{background:#172544;border-bottom:1px solid var(--line);color:var(--gold-light);text-align:center;padding:8px 15px;font-size:10px;letter-spacing:1.25px}
+.data-bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 17px;padding:8px 15px;background:#0c162b;border-bottom:1px solid rgba(214,188,131,.12);color:var(--muted);font-size:10px;letter-spacing:.55px}
+.data-indicator{display:inline-flex;align-items:center;gap:7px}.data-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}.data-dot.online{background:var(--success);box-shadow:0 0 8px rgba(168,201,189,.45)}.data-dot.error{background:var(--danger)}
+.refresh-button{border:1px solid var(--line);background:transparent;color:var(--gold);border-radius:3px;padding:4px 10px;font-size:10px;letter-spacing:.7px;cursor:pointer}.refresh-button:hover,.refresh-button:focus-visible{background:rgba(214,188,131,.1);outline:none}.refresh-button:disabled{opacity:.55;cursor:wait}
+header{background:rgba(8,15,32,.97);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.header-inner{min-height:91px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:9px 0}
+.brand{display:flex;align-items:center;gap:13px;min-width:245px}.brand img{width:72px;height:72px;object-fit:contain;border-radius:50%;border:1px solid rgba(214,188,131,.38)}
+.brand-copy strong{display:block;color:var(--gold-light);font-size:19px;letter-spacing:1.5px;line-height:1.2}.brand-copy span{display:block;color:var(--muted);font-size:9px;letter-spacing:3px;margin-top:5px}
+nav{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px 19px}nav a{color:#d9deea;font-size:10px;font-weight:bold;letter-spacing:.65px;transition:color .2s}nav a:hover,nav a:focus-visible{color:var(--gold)}nav .nav-vip{color:var(--gold);border:1px solid var(--gold);padding:8px 12px;border-radius:2px}
+.hero{position:relative;isolation:isolate;min-height:475px;display:flex;align-items:center;text-align:left;padding:78px 0;background:#101b35 url('assets/stadium-hero.webp') center 53%/cover no-repeat;border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,12,26,.96) 0%,rgba(5,12,26,.78) 46%,rgba(5,12,26,.2) 100%),linear-gradient(0deg,rgba(5,12,26,.35),transparent 55%)}
+.hero-content{max-width:690px}.eyebrow,.kicker{color:var(--gold);font-size:10px;letter-spacing:3px;font-weight:bold;margin-bottom:13px}.hero h1{font-size:clamp(36px,5.4vw,62px);letter-spacing:1.5px;line-height:1.08;color:var(--gold-light);margin-bottom:19px;text-shadow:0 3px 20px rgba(0,0,0,.3)}.hero h1 span{color:#fff}.hero p{color:#d0d7e4;max-width:610px;margin-bottom:27px;font-size:15px}.hero-note{color:var(--gold-light);font-size:10px;letter-spacing:1.4px;margin-top:16px}
+.button{display:inline-block;background:linear-gradient(135deg,#ead9ae,#c5a568);color:#101b35;padding:12px 22px;font-size:10px;font-weight:bold;letter-spacing:1px;border-radius:3px;margin:4px 7px 4px 0;transition:transform .2s,filter .2s;border:1px solid transparent}.button:hover{transform:translateY(-2px);filter:brightness(1.05)}.button-outline{background:rgba(8,15,32,.28);color:var(--gold);border:1px solid var(--gold)}
+.trust-strip{background:#0d182d;border-bottom:1px solid var(--line)}.trust-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:18px 0}.trust-item{text-align:center;color:var(--muted);font-size:11px;letter-spacing:.3px}.trust-item strong{display:block;color:var(--gold-light);font-size:12px;margin-bottom:2px}
+section{padding:70px 0}.section-heading{text-align:center;margin:0 auto 34px;max-width:760px}.section-heading h2{color:var(--gold-light);font-size:27px;letter-spacing:1px;margin-bottom:9px}.section-heading p{color:var(--muted);font-size:13px}.section-heading .kicker{margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:5px;padding:23px;box-shadow:var(--shadow)}.card h3{color:var(--gold-light);font-size:16px;margin-bottom:9px}.card p,.card li{color:var(--muted);font-size:12px}.card ul{padding-left:17px;margin-top:10px}.card li{margin:5px 0}.pick-card{max-width:1000px;margin:auto;border-top:2px solid var(--gold)}.vip-card{border-color:var(--gold);background:linear-gradient(145deg,#1d2d4d,#111d35)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:5px}table{border-collapse:collapse;width:100%;min-width:700px;text-align:left;font-size:12px}th{background:#1b2b49;color:var(--gold);padding:14px 12px;font-size:10px;letter-spacing:.75px;white-space:nowrap}td{padding:13px 12px;color:var(--muted);border-top:1px solid var(--line);vertical-align:middle}tbody tr:hover{background:rgba(255,255,255,.025)}.empty{text-align:center;padding:25px;color:var(--muted)}.status-badge{display:inline-block;min-width:66px;padding:4px 8px;border:1px solid var(--line);border-radius:20px;text-align:center;font-size:9px;font-weight:bold;letter-spacing:.5px;text-transform:uppercase}.status-won{color:var(--success);border-color:rgba(168,201,189,.4)}.status-lost{color:var(--danger);border-color:rgba(226,162,162,.4)}.status-pending{color:var(--info);border-color:rgba(159,182,219,.4)}.status-void{color:var(--muted)}.status-other{color:var(--gold-light)}.table-note{color:var(--muted);text-align:center;font-size:11px;margin-top:13px}
+.statistics{background:#0e192d;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.stat{text-align:center;padding:23px 12px;background:var(--panel);border:1px solid var(--line);border-radius:5px}.stat strong{display:block;color:var(--gold-light);font-size:27px;margin-bottom:5px;overflow-wrap:anywhere}.stat span{color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}.archive{display:block;width:fit-content;margin:24px auto 0;color:var(--gold);font-size:11px;border-bottom:1px solid var(--gold);padding-bottom:4px}.archive:hover{color:var(--gold-light)}
+.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.package{text-align:center;padding:30px 20px;background:var(--panel);border:1px solid var(--line);border-radius:5px}.package.featured{border:1px solid var(--gold);background:linear-gradient(145deg,#233454,#14213c);box-shadow:var(--shadow)}.package h3{color:var(--gold-light);font-size:16px}.price{color:var(--gold);font-size:39px;font-weight:bold;margin:13px 0}.package p{color:var(--muted);font-size:12px;margin-bottom:14px}.package small{display:block;color:var(--muted);font-size:10px;margin-top:9px}
+.feature-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:25px;align-items:center}.feature-image{min-height:290px;border-radius:6px;border:1px solid var(--line);background:#101b35 url('assets/stadium-atmosphere.webp') center/cover no-repeat;box-shadow:var(--shadow);position:relative;overflow:hidden}.feature-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,15,32,.55),transparent 70%)}.feature-copy .kicker{margin-bottom:9px}.feature-copy h2{color:var(--gold-light);font-size:26px;margin-bottom:13px}.feature-copy p{color:var(--muted);font-size:13px;margin:0 0 13px}.feature-copy .card{margin-top:17px}
+.article-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.article-card{padding:22px;background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:5px}.article-card h3{color:var(--gold-light);font-size:15px;margin-bottom:8px}.article-card p{color:var(--muted);font-size:12px}.article-card .article-tag{color:var(--gold);font-size:9px;letter-spacing:1.5px;margin-bottom:8px}
+.bookmaker-note{margin-top:18px;padding:15px 18px;border:1px solid var(--line);border-left:3px solid var(--gold);background:rgba(214,188,131,.05);color:var(--muted);font-size:11px}.support{background:#111d35;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.support-panel{display:grid;grid-template-columns:180px 1fr;gap:25px;align-items:center;max-width:850px;margin:auto;padding:22px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(110deg,#172744,#101b35)}.beer-art{height:145px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:76px;background:radial-gradient(circle at 50% 40%,#3a4b67 0%,#172744 48%,#0b1427 100%);border:1px solid rgba(214,188,131,.2)}.support-panel h2{color:var(--gold-light);font-size:24px;margin-bottom:5px}.support-panel p{color:var(--muted);font-size:12px;margin-bottom:12px}.support-panel small{color:var(--muted);font-size:10px;display:block;margin-top:8px}.social-links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:16px}.social-links a{color:var(--gold);border:1px solid var(--line);padding:9px 15px;font-size:10px;letter-spacing:.6px}.social-links a:hover{background:rgba(214,188,131,.08)}
+.about-band{background:#0d182d}.legal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.legal-grid .card{padding:18px}.legal-grid h3{font-size:14px}.legal-grid p{font-size:11px}
+footer{background:#060b16;border-top:1px solid var(--line);padding:35px 20px;text-align:center;color:var(--muted);font-size:11px}footer .footer-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:13px}footer .footer-brand img{width:52px;height:52px;border-radius:50%}footer .footer-brand strong{color:var(--gold);font-size:17px;letter-spacing:1.5px}footer p{margin:7px 0}footer a{color:var(--gold)}.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 17px;margin:13px 0}
+@media(max-width:900px){.header-inner{flex-direction:column;gap:10px;padding:12px 0}.brand{justify-content:center}.grid{grid-template-columns:repeat(2,1fr)}nav{justify-content:center}.feature-layout{grid-template-columns:1fr}.feature-image{min-height:240px}}
+@media(max-width:600px){html{scroll-padding-top:170px}.hero{min-height:420px;padding:65px 0;background-position:58% center}.hero:before{background:linear-gradient(90deg,rgba(5,12,26,.92),rgba(5,12,26,.57)),linear-gradient(0deg,rgba(5,12,26,.4),transparent)}.hero h1{font-size:37px}.hero p{font-size:13px}.trust-inner{grid-template-columns:repeat(2,1fr);row-gap:15px}.trust-item{font-size:10px}section{padding:53px 0}.grid,.packages,.article-grid,.legal-grid{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(2,1fr)}.brand img{width:62px;height:62px}.brand-copy strong{font-size:17px}.brand{min-width:0}nav{gap:10px 13px}nav a{font-size:9px}.section-heading h2{font-size:23px}.support-panel{grid-template-columns:1fr;padding:16px}.beer-art{height:125px}.support-panel h2{font-size:21px}.stat strong{font-size:23px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 115px; }
-body {
-  background: var(--deep);
-  color: var(--ivory);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.65;
-}
-a { color: inherit; text-decoration: none; }
-button { font: inherit; }
-.container { width: min(1160px, 90%); margin: auto; }
+/* Version 2 visual refinements inspired by the approved homepage mock-up */
+.home-shortcuts{padding:18px 0 25px;background:#0b1528;border-bottom:1px solid var(--line)}
+.shortcut-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.shortcut-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(214,188,131,.58);border-radius:8px;background:linear-gradient(180deg,#182a49,#0e1a31);box-shadow:0 12px 30px rgba(0,0,0,.24);transition:transform .2s,border-color .2s}
+.shortcut-card:hover{transform:translateY(-3px);border-color:var(--gold-light)}
+.shortcut-card img{width:100%;height:145px;object-fit:cover}
+.shortcut-copy{display:flex;flex-direction:column;align-items:center;text-align:center;padding:11px 12px 14px;min-height:119px}
+.shortcut-copy strong{color:var(--gold);font-size:17px;font-style:italic;line-height:1.2}
+.shortcut-copy small{color:#e2e6ef;font-size:11px;line-height:1.45;margin:7px 0 10px}
+.shortcut-copy b{margin-top:auto;color:var(--deep);background:linear-gradient(135deg,#f0d99d,#c6a45e);padding:7px 17px;border-radius:4px;font-size:10px;letter-spacing:.35px}
+.membership-band{padding:22px 0;background:#0a1427}
+.membership-inner{display:grid;grid-template-columns:1.5fr repeat(3,1fr) .55fr;align-items:center;gap:14px;padding:17px;border:2px solid #c9a65f;border-radius:10px;background:linear-gradient(110deg,#0d1a31,#142846 60%,#0a1427);box-shadow:0 14px 36px rgba(0,0,0,.25)}
+.membership-intro h2{color:var(--gold-light);font-size:24px;line-height:1.2;margin:3px 0 5px}.membership-intro p{color:#d2d9e6;font-size:11px;margin-bottom:8px}.membership-intro ul{list-style:none;padding:0}.membership-intro li{color:#e0e5ed;font-size:10px;margin:3px 0}.membership-intro li:before{content:'✓';color:var(--gold);font-weight:bold;margin-right:8px}
+.membership-mini{display:flex;flex-direction:column;align-items:center;text-align:center;padding:11px 8px;border:1px solid rgba(214,188,131,.55);border-radius:7px;background:linear-gradient(145deg,#1b3153,#101d35);min-height:125px;justify-content:space-between}.membership-mini span{display:block;color:#101b35;background:linear-gradient(135deg,#f0d99d,#c6a45e);font-size:12px;font-weight:bold;width:calc(100% + 16px);margin:-11px -8px 0;padding:5px;border-radius:5px 5px 0 0}.membership-mini strong{color:var(--gold);font-size:34px;line-height:1.2}.membership-mini a{display:block;color:#101b35;background:linear-gradient(135deg,#f0d99d,#c6a45e);font-size:9px;font-weight:bold;padding:7px 9px;border-radius:4px;width:100%}.membership-mini.popular{border-color:var(--gold-light);box-shadow:0 0 18px rgba(214,188,131,.12)}
+.vip-seal{width:78px;height:86px;margin:auto;border:2px solid var(--gold);outline:1px solid rgba(214,188,131,.5);outline-offset:4px;display:flex;flex-direction:column;justify-content:center;align-items:center;transform:rotate(0deg);color:var(--gold-light);background:linear-gradient(145deg,#1b3153,#0a1427);clip-path:polygon(50% 0,94% 13%,94% 72%,50% 100%,6% 72%,6% 13%)}.vip-seal span{font-size:25px;font-weight:900;line-height:1}.vip-seal small{font-size:7px;letter-spacing:.7px}
+.hero{min-height:330px;padding:58px 0;background-position:center 55%}.hero:before{background:linear-gradient(90deg,rgba(5,12,26,.94) 0%,rgba(5,12,26,.76) 48%,rgba(5,12,26,.12) 100%),linear-gradient(0deg,rgba(5,12,26,.24),transparent 60%)}.hero h1{font-size:clamp(39px,5vw,62px);font-style:italic;letter-spacing:1px;margin-bottom:8px}.hero h1 span{font-size:clamp(21px,2.7vw,34px);font-style:italic}.hero .eyebrow{display:none}.hero p{font-size:13px;font-weight:bold;letter-spacing:2px;color:var(--gold-light);margin:12px 0 18px;max-width:760px}.hero-note{display:none}
+.theory-section{background:#0b1528}.theory-feature{display:grid;grid-template-columns:.9fr 1.1fr;gap:23px;align-items:center;margin:0 0 24px;padding:16px;border:1px solid var(--line);border-radius:7px;background:linear-gradient(120deg,#172744,#0e1a31)}.theory-feature img{width:100%;height:210px;object-fit:cover;border-radius:5px}.theory-feature h3{color:var(--gold-light);font-size:21px;margin:3px 0 8px}.theory-feature p{color:var(--muted);font-size:12px}.article-card{padding:20px;min-height:205px}.article-card p{line-height:1.7}.theory-note{margin-top:20px;padding:15px 18px;border:1px solid rgba(214,188,131,.45);border-left:3px solid var(--gold);background:rgba(214,188,131,.06);color:var(--muted);font-size:11px}.theory-note strong{color:var(--gold-light)}
+.support-panel{grid-template-columns:180px 1fr;max-width:100%;background:linear-gradient(100deg,#172744,#0d182d)}.beer-art{background:linear-gradient(135deg,rgba(8,15,32,.25),rgba(8,15,32,.65)),url('assets/football-ball.webp') center/cover no-repeat;font-size:0}.support-panel h2{font-size:27px;color:var(--gold)}
+footer{background:#060d1b;border-top:2px solid var(--gold);padding:28px 20px}
+@media(max-width:980px){.membership-inner{grid-template-columns:1.4fr repeat(3,1fr)}.vip-seal{display:none}.shortcut-card img{height:125px}}
+@media(max-width:700px){.shortcut-grid{grid-template-columns:repeat(2,1fr)}.membership-inner{grid-template-columns:repeat(3,1fr)}.membership-intro{grid-column:1/-1}.membership-mini{min-height:115px}.theory-feature{grid-template-columns:1fr}.theory-feature img{height:180px}.hero{min-height:300px;padding:48px 0}.hero h1{font-size:37px}.hero h1 span{font-size:21px}.shortcut-card img{height:115px}}
+@media(max-width:460px){.membership-inner{gap:8px;padding:10px}.membership-mini{padding:8px 5px}.membership-mini span{width:calc(100% + 10px);margin:-8px -5px 0;font-size:10px}.membership-mini strong{font-size:27px}.membership-mini a{font-size:8px;padding:6px 3px}.shortcut-copy{padding:9px 7px 11px}.shortcut-copy strong{font-size:14px}.shortcut-copy small{font-size:10px}.shortcut-copy b{font-size:9px;padding:6px 10px}.support-panel{grid-template-columns:1fr}.beer-art{height:115px}}
 
-/* ANNOUNCEMENT & LIVE DATA STATUS */
-.announcement {
-  background: #172544;
-  border-bottom: 1px solid var(--line);
-  color: var(--gold-light);
-  text-align: center;
-  padding: 9px 15px;
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-.data-bar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px 18px;
-  padding: 9px 15px;
-  background: #0c162b;
-  border-bottom: 1px solid rgba(214,188,131,.12);
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: .7px;
-}
-.data-indicator { display: inline-flex; align-items: center; gap: 7px; }
-.data-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); display: inline-block; }
-.data-dot.online { background: var(--success); box-shadow: 0 0 8px rgba(168,201,189,.45); }
-.data-dot.error { background: var(--danger); }
-.refresh-button {
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--gold);
-  border-radius: 3px;
-  padding: 4px 10px;
-  font-size: 10px;
-  letter-spacing: .7px;
-  cursor: pointer;
-}
-.refresh-button:hover, .refresh-button:focus-visible { background: rgba(214,188,131,.1); outline: none; }
-.refresh-button:disabled { opacity: .55; cursor: wait; }
-
-/* HEADER */
-header {
-  background: rgba(8,15,32,.97);
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  backdrop-filter: blur(12px);
-}
-.header-inner { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
-.logo { color: var(--gold); font-size: 25px; font-weight: 800; letter-spacing: 2px; white-space: nowrap; }
-.logo span { display: block; font-size: 9px; color: var(--muted); letter-spacing: 4px; text-align: center; font-weight: normal; }
-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 21px; }
-nav a { color: #d9deea; font-size: 11px; font-weight: bold; letter-spacing: .7px; transition: color .2s; }
-nav a:hover, nav a:focus-visible { color: var(--gold); }
-nav .nav-vip { color: var(--gold); border: 1px solid var(--gold); padding: 8px 13px; }
-
-/* HERO */
-.hero {
-  background: radial-gradient(ellipse at 50% 0%, #24395f 0%, transparent 65%), linear-gradient(145deg, #152442, #080f20 75%);
-  text-align: center;
-  padding: 105px 20px 100px;
-  border-bottom: 1px solid var(--line);
-}
-.eyebrow { color: var(--gold); font-size: 11px; letter-spacing: 4px; font-weight: bold; margin-bottom: 18px; }
-.hero h1 { font-size: clamp(36px, 6vw, 65px); letter-spacing: 3px; line-height: 1.15; color: var(--gold-light); margin-bottom: 22px; }
-.hero p { color: var(--muted); max-width: 650px; margin: 0 auto 30px; font-size: 16px; }
-.button {
-  display: inline-block;
-  background: linear-gradient(135deg, #ead9ae, #c5a568);
-  color: #101b35;
-  padding: 13px 25px;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  border-radius: 3px;
-  margin: 5px;
-  transition: transform .2s;
-}
-.button:hover { transform: translateY(-2px); }
-.button-outline { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
-
-/* SECTIONS */
-section { padding: 75px 0; }
-.section-heading { text-align: center; margin-bottom: 38px; }
-.section-heading h2 { color: var(--gold-light); font-size: 27px; letter-spacing: 1px; margin-bottom: 10px; }
-.section-heading p { color: var(--muted); font-size: 14px; }
-.kicker { color: var(--gold); font-size: 10px; letter-spacing: 3px; margin-bottom: 8px; }
-
-/* CARDS */
-.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 17px; }
-.card { background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: 5px; padding: 24px; }
-.card h3 { color: var(--gold-light); font-size: 17px; margin-bottom: 12px; }
-.card p { color: var(--muted); font-size: 13px; }
-.pick-card { max-width: 980px; margin: auto; border-top: 2px solid var(--gold); }
-.vip-card { border-color: var(--gold); background: linear-gradient(145deg, #1d2d4d, #111d35); }
-
-/* TABLES */
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 5px; }
-table { border-collapse: collapse; width: 100%; min-width: 700px; text-align: left; font-size: 12px; }
-th { background: #1b2b49; color: var(--gold); padding: 15px 13px; font-size: 10px; letter-spacing: .8px; white-space: nowrap; }
-td { padding: 14px 13px; color: var(--muted); border-top: 1px solid var(--line); vertical-align: middle; }
-tbody tr:hover { background: rgba(255,255,255,.025); }
-.empty { text-align: center; padding: 25px; color: var(--muted); }
-.status-badge { display: inline-block; min-width: 66px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 20px; text-align: center; font-size: 9px; font-weight: bold; letter-spacing: .5px; text-transform: uppercase; }
-.status-won { color: var(--success); border-color: rgba(168,201,189,.4); }
-.status-lost { color: var(--danger); border-color: rgba(226,162,162,.4); }
-.status-pending { color: var(--info); border-color: rgba(159,182,219,.4); }
-.status-void { color: var(--muted); }
-.status-other { color: var(--gold-light); }
-.table-note { color: var(--muted); text-align: center; font-size: 11px; margin-top: 13px; }
-
-/* STATISTICS */
-.statistics { background: #0e192d; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
-.stat { text-align: center; padding: 24px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 5px; }
-.stat strong { display: block; color: var(--gold-light); font-size: 27px; margin-bottom: 5px; overflow-wrap: anywhere; }
-.stat span { color: var(--muted); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
-.archive { display: block; width: fit-content; margin: 25px auto 0; color: var(--gold); font-size: 12px; border-bottom: 1px solid var(--gold); padding-bottom: 4px; }
-.archive:hover { color: var(--gold-light); }
-
-/* SUBSCRIPTIONS */
-.packages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.package { text-align: center; padding: 32px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 5px; }
-.package.featured { border: 1px solid var(--gold); background: linear-gradient(145deg, #233454, #14213c); }
-.package h3 { color: var(--gold-light); font-size: 17px; }
-.price { color: var(--gold); font-size: 39px; font-weight: bold; margin: 17px 0; }
-.package p { color: var(--muted); font-size: 12px; margin-bottom: 18px; }
-
-/* SUPPORT & FOOTER */
-.support { text-align: center; background: #111d35; border-top: 1px solid var(--line); }
-.social-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
-.social-links a { color: var(--gold); border: 1px solid var(--line); padding: 10px 18px; font-size: 11px; }
-footer { background: #060b16; border-top: 1px solid var(--line); padding: 38px 20px; text-align: center; color: var(--muted); font-size: 12px; }
-footer .footer-logo { color: var(--gold); font-size: 20px; font-weight: bold; letter-spacing: 2px; margin-bottom: 12px; }
-footer p { margin: 8px 0; }
-footer a { color: var(--gold); }
-
-@media(max-width: 850px) {
-  .header-inner { flex-direction: column; padding: 18px 0; }
-  nav { justify-content: center; }
-  .grid { grid-template-columns: repeat(2, 1fr); }
-  .stat-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media(max-width: 560px) {
-  .hero { padding: 75px 15px; }
-  .hero h1 { font-size: 36px; }
-  section { padding: 55px 0; }
-  .grid, .packages { grid-template-columns: 1fr; }
-  nav { gap: 13px; }
-  nav a { font-size: 10px; }
-  .logo { font-size: 22px; }
-  .section-heading h2 { font-size: 23px; }
-  .stat strong { font-size: 23px; }
-}
-@media(prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-}
 </style>
 </head>
-
 <body>
 <div class="announcement">STRIKELIKEMIKE &nbsp; | &nbsp; SMART ANALYSIS. CLEAR STRATEGY. TRANSPARENT RESULTS.</div>
 <div class="data-bar" aria-live="polite">
@@ -204,500 +81,188 @@ footer a { color: var(--gold); }
   <span id="last-updated">Last update: —</span>
   <button id="refresh-data" class="refresh-button" type="button">REFRESH DATA</button>
 </div>
-
 <header>
   <div class="container header-inner">
-    <a href="#home" class="logo">STRIKELIKEMIKE<span>THE ART OF ANALYSIS</span></a>
+    <a href="#home" class="brand" aria-label="StrikeLikeMike home">
+      <img src="assets/strikelikemike-logo.webp" alt="StrikeLikeMike football logo" width="72" height="72">
+      <span class="brand-copy"><strong>STRIKELIKEMIKE</strong><span>THE ART OF ANALYSIS</span></span>
+    </a>
     <nav aria-label="Main navigation">
-      <a href="#home">HOME</a>
-      <a href="#vip">VIP RESULTS</a>
-      <a href="#bookmakers">BOOKMAKERS</a>
-      <a href="#theory">BETTING THEORY</a>
-      <a href="#subscriptions" class="nav-vip">SUBSCRIPTIONS</a>
-      <a href="#about">ABOUT</a>
-      <a href="#contact">CONTACT</a>
+      <a href="#home">HOME</a><a href="#vip">VIP PICKS</a><a href="#bookmakers">BOOKMAKERS</a>
+      <a href="#theory">BETTING THEORY</a><a href="#subscriptions" class="nav-vip">SUBSCRIPTIONS</a>
+      <a href="#about">ABOUT</a><a href="#contact">CONTACT</a>
     </nav>
   </div>
 </header>
-
 <main id="home">
-  <div class="hero">
-    <div class="eyebrow">WELCOME TO STRIKELIKEMIKE</div>
-    <h1>SMART ANALYSIS.<br>CLEAR STRATEGY.</h1>
-    <p>Football betting insights, carefully evaluated selections and transparent performance tracking. Knowledge before predictions.</p>
-    <a href="#free" class="button">EXPLORE FREE PICKS</a>
-    <a href="#vip" class="button button-outline">DISCOVER VIP RESULTS</a>
-  </div>
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="eyebrow">PREMIUM FOOTBALL BETTING INSIGHTS</div>
+      <h1>STRIKELIKEMIKE<br><span>Premium Football Betting Insights</span></h1>
+      <p>SMART ANALYSIS. CLEAR STRATEGY. TRANSPARENT RESULTS.</p>
+      <a href="#vip" class="button">DISCOVER OUR VIP PICKS</a>
+      <a href="#subscriptions" class="button button-outline">DISCOVER VIP MEMBERSHIP</a>
+      <div class="hero-note">KNOWLEDGE BEFORE PREDICTIONS · TRANSPARENCY OVER PROMISES</div>
+    </div>
+  </section>
+  <div class="trust-strip"><div class="container trust-inner">
+    <div class="trust-item"><strong>RESEARCH FIRST</strong>Thoughtful match analysis</div>
+    <div class="trust-item"><strong>TRANSPARENT RECORDS</strong>Results remain visible</div>
+    <div class="trust-item"><strong>BETTING EDUCATION</strong>Learn the fundamentals</div>
+    <div class="trust-item"><strong>RESPONSIBLE APPROACH</strong>Risk always matters</div>
+  </div></div>
+
+  <section class="home-shortcuts" aria-label="Explore StrikeLikeMike">
+    <div class="container shortcut-grid">
+      <a class="shortcut-card" href="#free"><img src="assets/football-ball.webp" alt="Football on the pitch under stadium lights"><span class="shortcut-copy"><strong>FREE PICKS</strong><small>Our latest 20 free selections.</small><b>VIEW PICKS →</b></span></a>
+      <a class="shortcut-card" href="#vip"><img src="assets/tactical-board.webp" alt="Football tactical board"><span class="shortcut-copy"><strong>VIP PICKS</strong><small>Private selections. Public results.</small><b>LEARN MORE →</b></span></a>
+      <a class="shortcut-card" href="#theory"><img src="assets/football-analytics.webp" alt="Football statistics and performance analysis on a laptop"><span class="shortcut-copy"><strong>BETTING THEORY</strong><small>Strategy, probability and risk.</small><b>READ ARTICLES →</b></span></a>
+      <a class="shortcut-card" href="#about"><img src="assets/supporters.webp" alt="Football supporters in a stadium"><span class="shortcut-copy"><strong>ABOUT</strong><small>Our philosophy and passion for football.</small><b>LEARN MORE →</b></span></a>
+    </div>
+  </section>
+
+  <section class="membership-band" id="subscriptions" aria-label="VIP membership overview"><div class="container membership-inner">
+    <div class="membership-intro"><div class="kicker">JOIN THE VIP EXPERIENCE</div><h2>VIP MEMBERSHIP</h2><p>Structured football analysis, private delivery and transparent performance records.</p><ul><li>Private VIP selections via Telegram</li><li>Detailed results and statistics</li><li>One-time payment, no auto-renewal</li></ul></div>
+    <div class="membership-mini"><span>1 MONTH</span><strong>€40</strong><a href="#subscriptions">SUBSCRIBE NOW →</a></div>
+    <div class="membership-mini popular"><span>2 MONTHS</span><strong>€60</strong><a href="#subscriptions">SUBSCRIBE NOW →</a></div>
+    <div class="membership-mini"><span>6 MONTHS</span><strong>€120</strong><a href="#subscriptions">SUBSCRIBE NOW →</a></div>
+    <div class="vip-seal" aria-label="VIP Membership"><span>VIP</span><small>MEMBERSHIP</small></div>
+  </div></section>
 
   <section id="free">
     <div class="container">
-      <div class="section-heading">
-        <div class="kicker">OPEN TO EVERYONE</div>
-        <h2>LATEST 20 FREE PICKS</h2>
-        <p>The 20 most recent free selections, including their latest results and current status.</p>
-      </div>
-      <div class="card pick-card">
-        <h3>FREE SELECTIONS</h3>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>DATE</th><th>LEAGUE</th><th>GAME</th><th>PICK</th><th>ODDS</th><th>RESULT</th><th>STATUS</th></tr></thead>
-            <tbody id="free-current-body"><tr><td colspan="7" class="empty">Loading free selections…</td></tr></tbody>
-          </table>
-        </div>
-        <p class="table-note">The latest 20 selections are displayed, whether pending or completed.</p>
-      </div>
+      <div class="section-heading"><div class="kicker">OPEN TO EVERYONE</div><h2>THE LATEST 20 FREE PICKS</h2><p>Our 20 most recent free selections, including pending and completed picks. Historical data is maintained in our public results sheet.</p></div>
+      <div class="card pick-card"><h3>FREE SELECTIONS</h3><div class="table-wrap"><table><thead><tr><th>DATE</th><th>LEAGUE</th><th>GAME</th><th>PICK</th><th>ODDS</th><th>RESULT</th><th>STATUS</th></tr></thead><tbody id="free-current-body"><tr><td colspan="7" class="empty">Loading free selections…</td></tr></tbody></table></div><p class="table-note">Only the latest 20 free selections are displayed on the homepage.</p></div>
     </div>
   </section>
 
-  <section id="vip">
+  <section id="vip" class="about-band">
     <div class="container">
-      <div class="section-heading">
-        <div class="kicker">EXCLUSIVE SELECTIONS · PUBLIC RESULTS</div>
-        <h2>VIP PICKS RESULTS</h2>
-        <p>Completed VIP selections and their outcomes. New VIP selections are delivered privately to members via Telegram.</p>
+      <div class="section-heading"><div class="kicker">EXCLUSIVE SELECTIONS · PUBLIC RESULTS</div><h2>VIP PICKS</h2><p>VIP selections are delivered privately to active members through our private Telegram channel. This page displays completed selections only, so visitors can review the published record.</p></div>
+      <div class="feature-layout">
+        <div class="feature-image" role="img" aria-label="Football stadium atmosphere under floodlights"></div>
+        <div class="feature-copy"><div class="kicker">PRIVATE DELIVERY · PUBLIC ACCOUNTABILITY</div><h2>More than a pick. A clear record.</h2><p>VIP membership is designed for people who want to follow a structured football-analysis service. Members receive selections privately, while completed results and performance statistics remain available on this website.</p><p>We do not publish active VIP selections publicly. This protects the member service while allowing everyone to review completed results.</p><a href="#subscriptions" class="button">VIEW MEMBERSHIP OPTIONS</a></div>
       </div>
-      <div class="card pick-card vip-card">
-        <h3>LATEST VIP RESULTS</h3>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>DATE</th><th>LEAGUE</th><th>GAME</th><th>PICK</th><th>ODDS</th><th>RESULT</th><th>STATUS</th></tr></thead>
-            <tbody id="vip-latest-body"><tr><td colspan="7" class="empty">Loading completed VIP results…</td></tr></tbody>
-          </table>
-        </div>
-        <p class="table-note">Active VIP selections are not published on this website.</p>
-        <a href="#vip-archive" class="archive">VIEW VIP RESULTS ARCHIVE →</a>
-      </div>
+      <div class="card pick-card vip-card" style="margin-top:28px"><h3>LATEST COMPLETED VIP RESULTS</h3><div class="table-wrap"><table><thead><tr><th>DATE</th><th>LEAGUE</th><th>GAME</th><th>PICK</th><th>ODDS</th><th>RESULT</th><th>STATUS</th></tr></thead><tbody id="vip-latest-body"><tr><td colspan="7" class="empty">Loading completed VIP results…</td></tr></tbody></table></div><p class="table-note">Active VIP selections are not published on this website.</p><a href="#vip-archive" class="archive">VIEW VIP RESULTS ARCHIVE →</a></div>
     </div>
   </section>
 
-  <section class="statistics" id="vip-statistics">
-    <div class="container">
-      <div class="section-heading">
-        <div class="kicker">PREMIUM PERFORMANCE</div>
-        <h2>VIP PICKS STATISTICS</h2>
-        <p>Public performance tracking of completed VIP selections.</p>
-      </div>
-      <div class="stat-grid">
-        <div class="stat"><strong id="vip-stat-success">—</strong><span>Success Rate</span></div>
-        <div class="stat"><strong id="vip-stat-roi">—</strong><span>Yield / ROI</span></div>
-        <div class="stat"><strong id="vip-stat-odds">—</strong><span>Average Odds</span></div>
-        <div class="stat"><strong id="vip-stat-stake">—</strong><span>Average Stake</span></div>
-      </div>
-      <a class="archive" href="#vip-archive">EXPLORE VIP RESULTS ARCHIVE →</a>
-    </div>
-  </section>
+  <section class="statistics" id="vip-statistics"><div class="container">
+    <div class="section-heading"><div class="kicker">PREMIUM PERFORMANCE</div><h2>VIP PICKS STATISTICS</h2><p>Public performance tracking based on completed VIP selections recorded in our statistics sheet.</p></div>
+    <div class="stat-grid"><div class="stat"><strong id="vip-stat-success">—</strong><span>Success Rate</span></div><div class="stat"><strong id="vip-stat-roi">—</strong><span>Yield / ROI</span></div><div class="stat"><strong id="vip-stat-odds">—</strong><span>Average Odds</span></div><div class="stat"><strong id="vip-stat-stake">—</strong><span>Average Stake</span></div></div>
+    <a class="archive" href="#vip-archive">EXPLORE VIP RESULTS ARCHIVE →</a>
+  </div></section>
 
-  <section id="subscriptions">
-    <div class="container">
-      <div class="section-heading">
-        <div class="kicker">JOIN THE VIP EXPERIENCE</div>
-        <h2>SUBSCRIPTION PACKAGES</h2>
-        <p>Choose the membership duration that suits you.</p>
-      </div>
-      <div class="packages">
-        <div class="package">
-          <h3>1 MONTH</h3><div class="price">€40</div>
-          <p>One month of VIP membership.</p>
-          <a href="#contact" class="button button-outline">JOIN VIP</a>
-        </div>
-        <div class="package featured">
-          <div class="kicker">POPULAR CHOICE</div><h3>2 MONTHS</h3><div class="price">€60</div>
-          <p>Two months of VIP membership.</p>
-          <a href="#contact" class="button">JOIN VIP</a>
-        </div>
-        <div class="package">
-          <h3>6 MONTHS</h3><div class="price">€120</div>
-          <p>Six months of VIP membership.</p>
-          <a href="#contact" class="button button-outline">JOIN VIP</a>
-        </div>
-      </div>
+  <section id="membership-details"><div class="container">
+    <div class="section-heading"><div class="kicker">SIMPLE MEMBERSHIP PROCESS</div><h2>HOW VIP MEMBERSHIP WORKS</h2><p>Choose a duration above, contact us to receive the verified payment instructions, and get access after the payment has been checked manually.</p></div>
+    <div class="grid">
+      <div class="card"><h3>1. Choose a package</h3><p>Select one of the three one-time membership options. There is no automatic renewal planned for the initial launch.</p></div>
+      <div class="card"><h3>2. Complete payment</h3><p>We will provide the confirmed payment link or instructions once the payment provider account is ready. Never send card details by message.</p></div>
+      <div class="card"><h3>3. Receive access</h3><p>After manual confirmation, we will add the member to the private Telegram channel and track the membership end date.</p></div>
+      <div class="card"><h3>4. Review the record</h3><p>Completed VIP results and public performance statistics remain available on the website. Active selections stay private to members.</p></div>
     </div>
-  </section>
+  </div></section>
 
-  <section id="bookmakers">
-    <div class="container">
-      <div class="section-heading">
-        <div class="kicker">OUR PARTNERS</div><h2>BOOKMAKERS</h2>
-        <p>Bookmaker information, analysis and affiliate partnerships.</p>
-      </div>
-      <div class="grid">
-        <div class="card"><h3>Bookmaker Analysis</h3><p>Explore bookmaker information and comparisons.</p></div>
-        <div class="card"><h3>Affiliate Partners</h3><p>Our partner information and relevant disclosures.</p></div>
-      </div>
+  <section id="bookmakers" class="about-band"><div class="container">
+    <div class="section-heading"><div class="kicker">INFORMATION & DISCLOSURE</div><h2>BOOKMAKERS</h2><p>Useful information for understanding bookmaker markets, odds and the terms that can affect a betting decision.</p></div>
+    <div class="grid">
+      <div class="card"><h3>Compare the Terms</h3><p>Before using any bookmaker, review its available markets, settlement rules, payment methods, limits and account conditions.</p></div>
+      <div class="card"><h3>Understand the Odds</h3><p>Odds represent an implied probability and include a bookmaker margin. Comparing prices can help explain how markets are priced.</p></div>
+      <div class="card"><h3>Affiliate Disclosure</h3><p>If affiliate links are introduced, they will be clearly identified. A partnership will never be presented as an independent recommendation.</p></div>
+      <div class="card"><h3>Choose Responsibly</h3><p>Use only properly licensed services available in your jurisdiction and never stake money needed for everyday expenses.</p></div>
     </div>
-  </section>
+    <div class="bookmaker-note">No bookmaker partnership or affiliate link is being advertised on this page at present. Any future partner listing will include the relevant disclosure.</div>
+  </div></section>
 
-  <section id="theory">
-    <div class="container">
-      <div class="section-heading">
-        <div class="kicker">KNOWLEDGE & EDUCATION</div><h2>BETTING THEORY</h2>
-        <p>Understand the concepts and mathematics behind betting.</p>
-      </div>
-      <div class="grid">
-        <div class="card"><h3>Asian Handicap</h3><p>Learn the fundamentals of Asian Handicap markets.</p></div>
-        <div class="card"><h3>Capital Management</h3><p>Understand bankroll management, stakes and risk.</p></div>
-        <div class="card"><h3>Basics of Betting</h3><p>Explore odds, probability and essential terminology.</p></div>
-        <div class="card"><h3>Betting Strategies</h3><p>Educational material about Martingale, Labouchere and Fibonacci.</p></div>
-      </div>
+  <section id="theory" class="theory-section"><div class="container">
+    <div class="section-heading"><div class="kicker">KNOWLEDGE & EDUCATION</div><h2>BETTING THEORY</h2><p>Understand the numbers behind the market. These guides are educational: they explain concepts and risks, not guaranteed ways to win.</p></div>
+    <div class="theory-feature"><img src="assets/football-analytics.webp" alt="Football data and match performance analysis"><div><div class="kicker">THE FOUNDATIONS</div><h3>Think in probabilities, not predictions</h3><p>A betting price is not a certainty. It is a market price that can be translated into an implied probability. Sound analysis starts by estimating the likelihood of an outcome, comparing that estimate with the available price, and recognising how uncertain the estimate may be.</p></div></div>
+    <div class="article-grid">
+      <article class="article-card"><div class="article-tag">MARKETS & SETTLEMENT</div><h3>Asian Handicap: How the Lines Work</h3><p>Asian Handicap applies a virtual goal advantage or disadvantage to one team. A whole-goal line can produce a win, loss or push. Half-goal lines have no push. Quarter-goal lines split the stake across the two neighbouring lines. For example, a stake on -0.25 is divided equally between 0 and -0.5: a draw loses half the stake, while a win settles as a full win. Always check the market's settlement rules.</p></article>
+      <article class="article-card"><div class="article-tag">PROBABILITY</div><h3>Decimal Odds & Implied Probability</h3><p>For decimal odds, the simple implied probability is 1 divided by the odds. At 2.00, that is 50%; at 1.80, it is about 55.56%. This is a raw conversion, not necessarily the bookmaker's true assessment, because the prices usually include a margin. The calculation is a useful starting point, not proof that a selection is valuable.</p></article>
+      <article class="article-card"><div class="article-tag">MARKET PRICING</div><h3>Understanding the Bookmaker Margin</h3><p>In a market with mutually exclusive outcomes, add the implied probabilities from all available prices. If the total is above 100%, the excess is commonly called the overround or bookmaker margin. The margin varies by market and operator. Comparing prices can show how the same event is priced differently, but it does not remove the risk of an incorrect probability estimate.</p></article>
+      <article class="article-card"><div class="article-tag">VALUE & EXPECTED VALUE</div><h3>What Does Value Betting Mean?</h3><p>A price may be considered value when your estimated probability is higher than the probability implied by the offered odds, after allowing for uncertainty and costs. Expected value is a long-run mathematical concept, not a promise about an individual bet. If your estimate is wrong or based on weak information, an apparent edge may not exist.</p></article>
+      <article class="article-card"><div class="article-tag">RISK MANAGEMENT</div><h3>Bankroll, Units & Stake Sizing</h3><p>A bankroll is money set aside solely for betting and which you can afford to lose. A unit is a consistent measurement of stake size that makes records easier to compare. A conservative, pre-set staking approach can help keep exposure controlled. Avoid staking borrowed money or funds needed for rent, bills and everyday expenses.</p></article>
+      <article class="article-card"><div class="article-tag">PERFORMANCE TRACKING</div><h3>Yield, ROI & Record Keeping</h3><p>Keep a dated record of the event, market, odds, stake, result and profit or loss. Yield is often calculated as net profit divided by total stakes, while ROI can be defined differently depending on the methodology. State the formula and include all relevant bets. Separating pending, void, won and lost selections prevents misleading performance summaries.</p></article>
+      <article class="article-card"><div class="article-tag">LONG-TERM THINKING</div><h3>Variance & Sample Size</h3><p>Even a sound decision can lose, and a poor decision can win. Short runs are heavily affected by variance. A small sample of results cannot reliably establish a long-term edge. Review performance over a meaningful number of bets, use consistent accounting rules and avoid drawing strong conclusions from a brief winning or losing streak.</p></article>
+      <article class="article-card"><div class="article-tag">DISCIPLINE</div><h3>Why Betting Systems Cannot Beat Probability</h3><p>Progression systems such as Martingale, Fibonacci and Labouchere change the size or sequence of stakes; they do not change the probability of the underlying event. They can create rapidly increasing exposure and may encounter table limits or bankroll limits. Never increase a stake simply to recover a previous loss.</p></article>
     </div>
-  </section>
+    <div class="theory-note"><strong>Important:</strong> No staking plan, betting system, statistical model or tipster can guarantee profit. Betting involves financial risk. Set limits, take breaks and do not chase losses.</div>
+  </div></section>
 
-  <section id="vip-archive">
-    <div class="container">
-      <div class="section-heading"><h2>VIP RESULTS ARCHIVE</h2><p>Historical VIP selections and completed results.</p></div>
-      <div class="card pick-card vip-card">
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>DATE</th><th>LEAGUE</th><th>GAME</th><th>PICK</th><th>ODDS</th><th>RESULT</th><th>STATUS</th></tr></thead>
-            <tbody id="vip-archive-body"><tr><td colspan="7" class="empty">Loading VIP results archive…</td></tr></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
+  <section id="vip-archive" class="about-band"><div class="container">
+    <div class="section-heading"><div class="kicker">TRANSPARENT PERFORMANCE</div><h2>VIP RESULTS ARCHIVE</h2><p>Historical VIP selections and completed results. Pending or active selections are never displayed here.</p></div>
+    <div class="card pick-card vip-card"><div class="table-wrap"><table><thead><tr><th>DATE</th><th>LEAGUE</th><th>GAME</th><th>PICK</th><th>ODDS</th><th>RESULT</th><th>STATUS</th></tr></thead><tbody id="vip-archive-body"><tr><td colspan="7" class="empty">Loading VIP results archive…</td></tr></tbody></table></div></div>
+  </div></section>
 
-  <section id="about">
-    <div class="container">
-      <div class="section-heading">
-        <div class="kicker">THE PERSON BEHIND THE PROJECT</div><h2>ABOUT MIKE</h2>
-        <p>StrikeLikeMike is built around a passion for football, analytical thinking and disciplined betting. Our philosophy is simple: knowledge, strategy and transparency.</p>
-      </div>
+  <section id="about"><div class="container">
+    <div class="feature-layout">
+      <div class="feature-copy"><div class="kicker">THE PERSON BEHIND THE PROJECT</div><h2>ABOUT STRIKELIKEMIKE</h2><p>StrikeLikeMike is an independent football-analysis project built around a passion for the game, analytical thinking and disciplined decision-making.</p><p>Our approach is straightforward: explain the reasoning, keep a transparent record of results and treat betting as an activity that always involves risk. We value consistency and honest reporting over bold claims or promises.</p><p>Whether you follow the free selections, review the VIP results or explore the educational material, the aim is to make information clear and accessible.</p></div>
+      <div class="feature-image" style="background-image:url('assets/stadium-pitch.webp')" role="img" aria-label="Football pitch inside a stadium"></div>
     </div>
-  </section>
+  </div></section>
 
-  <section class="support" id="contact">
-    <div class="container">
-      <div class="section-heading">
-        <h2>CHEER A BEER</h2>
-        <p>Enjoying the content? You can support the project with a voluntary contribution.</p>
-        <a href="mailto:YOUR-EMAIL-HERE" class="button button-outline">SUPPORT THE PROJECT</a>
-      </div>
-      <div class="section-heading">
-        <h2>FOLLOW STRIKELIKEMIKE</h2><p>Connect with us on social media.</p>
-        <div class="social-links">
-          <a href="#contact">INSTAGRAM</a><a href="#contact">YOUTUBE</a><a href="#contact">TIKTOK</a><a href="#contact">X</a>
-        </div>
-      </div>
-      <div class="section-heading">
-        <h2>CONTACT</h2><p>For questions and enquiries, contact us by email.</p>
-        <a href="mailto:YOUR-EMAIL-HERE" class="button">EMAIL US</a>
-      </div>
+  <section class="support" id="contact"><div class="container">
+    <div class="section-heading"><div class="kicker">SUPPORT INDEPENDENT FOOTBALL ANALYSIS</div><h2>SEND A BEER 🍺</h2><p>If you enjoy the project, you will be able to support it with a voluntary tip. Every contribution is optional and does not provide betting advantages or guarantee any outcome.</p></div>
+    <div class="support-panel"><div class="beer-art" role="img" aria-label="A beer glass on a dark bar background">🍺</div><div><div class="kicker">VOLUNTARY SUPPORT</div><h2>SEND A BEER</h2><p>Enjoying the analysis and educational content? You can support the project with a small, voluntary contribution. It does not provide betting advantages or guarantee any outcome.</p><a href="#contact-details" class="button button-outline">KO-FI LINK TO BE ADDED</a><small>We will add the verified Ko-fi address after the account is created and tested.</small></div></div>
+    <div class="section-heading" style="margin-top:45px;margin-bottom:16px"><h2>FOLLOW STRIKELIKEMIKE</h2><p>Our official social links will be added here once the profiles are confirmed.</p><div class="social-links"><a href="#contact-details">INSTAGRAM</a><a href="#contact-details">YOUTUBE</a><a href="#contact-details">TIKTOK</a><a href="#contact-details">X</a></div></div>
+    <div id="contact-details" class="section-heading" style="margin-top:36px;margin-bottom:0"><h2>CONTACT</h2><p>For membership enquiries and general questions, our contact details will be published here before launch.</p><span class="table-note">Contact email: to be added</span></div>
+  </div></section>
+
+  <section id="legal" class="about-band"><div class="container">
+    <div class="section-heading"><div class="kicker">IMPORTANT INFORMATION</div><h2>RESPONSIBLE & TRANSPARENT</h2><p>Please read the following important information before using the website or any related service.</p></div>
+    <div class="legal-grid">
+      <div class="card"><h3>18+ Only</h3><p>This website is intended only for adults aged 18 or over. Do not use betting services if you are under the legal age in your location.</p></div>
+      <div class="card"><h3>Risk Disclaimer</h3><p>Sports betting involves financial risk and you may lose some or all of the money you stake. No selection, statistic or strategy guarantees profit.</p></div>
+      <div class="card"><h3>Responsible Gambling</h3><p>Only bet what you can afford to lose. Set limits, take breaks and never chase losses or borrow money to gamble. Seek local professional support if betting stops being enjoyable or feels difficult to control.</p></div>
+      <div class="card"><h3>Privacy & Terms</h3><p>Privacy Policy, Terms & Conditions and detailed subscription/refund terms must be published before paid membership is opened. They will be completed before launch.</p></div>
     </div>
-  </section>
+  </div></section>
 </main>
-
 <footer>
-  <div class="footer-logo">STRIKELIKEMIKE</div>
+  <div class="footer-brand"><img src="assets/strikelikemike-logo.webp" alt="" width="52" height="52"><strong>STRIKELIKEMIKE</strong></div>
   <p>Smart Analysis. Clear Strategy. Transparent Results.</p>
-  <p>© 2026 StrikeLikeMike. All rights reserved.</p>
-  <p>18+ | Sports betting involves risk. No profits are guaranteed.</p>
-  <p>Please gamble responsibly.</p>
-  <p><a href="#contact">Privacy Policy</a> | <a href="#contact">Terms &amp; Conditions</a> | <a href="#contact">Contact</a></p>
+  <div class="footer-links"><a href="#legal">Disclaimer</a><a href="#legal">Responsible Gambling</a><a href="#legal">Privacy Policy</a><a href="#legal">Terms & Conditions</a><a href="#contact">Contact</a></div>
+  <p>© 2026 StrikeLikeMike. All rights reserved.</p><p>18+ only · Sports betting involves risk. No profits are guaranteed.</p><p>Please gamble responsibly.</p>
 </footer>
-
 <script>
 'use strict';
-
-/*
-  STRIKELIKEMIKE – PUBLIC GOOGLE SHEETS CONNECTION
-  The workbook is intentionally public/read-only. Never add active VIP selections
-  to the VIP PICKS tab before they have been sent to members and settled.
-*/
+/* Public, read-only Google Sheets connection. Active VIP selections must never be published. */
 const SHEET_CONFIG = {
   spreadsheetId: '1XTLWJpeZOnTqX1HVSj4s0byQRAvvfewzayvh2rtkxN4',
-  tabs: {
-    free: 'FREE PICKS',
-    vip: 'VIP PICKS',
-    statistics: 'STATISTICS'
-  },
+  tabs: { free: 'FREE PICKS', vip: 'VIP PICKS', statistics: 'STATISTICS' },
   refreshIntervalMs: 5 * 60 * 1000,
   latestVipCount: 5
 };
-
 const $ = (id) => document.getElementById(id);
 const FINAL_STATUSES = new Set(['won', 'lost', 'void']);
-
-function cellValue(row, index) {
-  const cell = row && Array.isArray(row.c) ? row.c[index] : null;
-  if (!cell) return '';
-  if (cell.f !== undefined && cell.f !== null && String(cell.f).trim() !== '') return String(cell.f).trim();
-  if (cell.v === undefined || cell.v === null) return '';
-  return String(cell.v).trim();
+function cellValue(row,index){const cell=row&&Array.isArray(row.c)?row.c[index]:null;if(!cell)return '';if(cell.f!==undefined&&cell.f!==null&&String(cell.f).trim()!=='')return String(cell.f).trim();if(cell.v===undefined||cell.v===null)return '';return String(cell.v).trim();}
+function rawCellValue(row,index){const cell=row&&Array.isArray(row.c)?row.c[index]:null;return cell&&cell.v!==undefined&&cell.v!==null?cell.v:'';}
+function dateCellValue(row,index){const cell=row&&Array.isArray(row.c)?row.c[index]:null;if(!cell)return '';if(cell.f!==undefined&&cell.f!==null&&String(cell.f).trim()!=='')return String(cell.f).trim();const value=cell.v;if(typeof value==='string'){const match=value.match(/^Date\((\d{4}),(\d{1,2}),(\d{1,2})\)$/);if(match){const date=new Date(Number(match[1]),Number(match[2]),Number(match[3]));return new Intl.DateTimeFormat(undefined,{day:'2-digit',month:'short',year:'numeric'}).format(date);}}if(typeof value==='number'&&Number.isFinite(value)){const date=new Date(Date.UTC(1899,11,30)+value*86400000);return new Intl.DateTimeFormat(undefined,{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}).format(date);}return value===undefined||value===null?'':String(value).trim();}
+function parseGvizResponse(responseText){const firstBrace=responseText.indexOf('{');const lastBrace=responseText.lastIndexOf('}');if(firstBrace<0||lastBrace<=firstBrace)throw new Error('Google Sheets returned an unexpected response.');let payload;try{payload=JSON.parse(responseText.slice(firstBrace,lastBrace+1));}catch(error){throw new Error('Could not read the Google Sheets response.');}if(payload.status&&payload.status!=='ok'){const reason=payload.errors&&payload.errors[0]&&payload.errors[0].detailed_message;throw new Error(reason||'Google Sheets reported a data error.');}if(!payload.table||!Array.isArray(payload.table.rows))throw new Error('The requested Google Sheets tab was not found or has no readable table.');return payload.table;}
+async function fetchSheet(tabName){const url=new URL(`https://docs.google.com/spreadsheets/d/${SHEET_CONFIG.spreadsheetId}/gviz/tq`);url.searchParams.set('tqx','out:json');url.searchParams.set('headers','1');url.searchParams.set('sheet',tabName);const response=await fetch(url.toString(),{method:'GET',cache:'no-store'});if(!response.ok)throw new Error(`Google Sheets request failed (${response.status}).`);return parseGvizResponse(await response.text());}
+function normalizeStatus(value){return String(value||'').trim().toLowerCase();}
+function hasPickData(row){return Boolean(row.game||row.pick||row.league);}
+function mapPickRows(table){return table.rows.map((row,index)=>({date:dateCellValue(row,0),league:cellValue(row,1),game:cellValue(row,2),pick:cellValue(row,3),odds:cellValue(row,4),stake:cellValue(row,5),result:cellValue(row,6),status:cellValue(row,7),profit:cellValue(row,8),statusKey:normalizeStatus(cellValue(row,7)),sheetOrder:index})).filter(hasPickData);}
+function createCell(text){const td=document.createElement('td');td.textContent=text||'—';return td;}
+function makeStatusCell(status){const td=document.createElement('td');const badge=document.createElement('span');const key=normalizeStatus(status);badge.className='status-badge '+(key==='won'?'status-won':key==='lost'?'status-lost':key==='pending'?'status-pending':key==='void'?'status-void':'status-other');badge.textContent=status||'Pending';td.appendChild(badge);return td;}
+function renderPickTable(tbodyId,rows,emptyMessage){const tbody=$(tbodyId);tbody.replaceChildren();if(!rows.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=7;td.className='empty';td.textContent=emptyMessage;tr.appendChild(td);tbody.appendChild(tr);return;}rows.forEach((row)=>{const tr=document.createElement('tr');tr.appendChild(createCell(row.date));tr.appendChild(createCell(row.league));tr.appendChild(createCell(row.game));tr.appendChild(createCell(row.pick));tr.appendChild(createCell(row.odds));tr.appendChild(createCell(row.result));tr.appendChild(makeStatusCell(row.status));tbody.appendChild(tr);});}
+function normalizeStatLabel(label){return String(label||'').toLowerCase().replace(/[^a-z]/g,'');}
+function findStatisticRow(table,wantedLabel){const wanted=normalizeStatLabel(wantedLabel);return table.rows.find((row)=>normalizeStatLabel(cellValue(row,0))===wanted)||null;}
+function formatFallbackStatistic(value,kind){if(value===''||value===null||value===undefined)return '—';const number=Number(value);if(!Number.isFinite(number))return String(value);if(kind==='percent'){const percent=Math.abs(number)<=1?number*100:number;return `${percent.toFixed(2)}%`;}if(kind==='units'||kind==='stake')return `${number.toFixed(2)} units`;if(kind==='odds')return number.toFixed(2);return String(value);}
+function statisticDisplay(table,label,columnIndex,kind){const row=findStatisticRow(table,label);if(!row)return '—';const formatted=cellValue(row,columnIndex);if(formatted!==''){if((kind==='units'||kind==='stake')&&!/units?/i.test(formatted)&&Number.isFinite(Number(rawCellValue(row,columnIndex))))return `${formatted} units`;return formatted;}return formatFallbackStatistic(rawCellValue(row,columnIndex),kind);}
+function renderStatistics(table){[['vip-stat-success','Success Rate',2,'percent'],['vip-stat-roi','ROI',2,'percent'],['vip-stat-odds','Average Odds',2,'odds'],['vip-stat-stake','Average Stake',2,'stake']].forEach(([elementId,label,columnIndex,kind])=>{$(elementId).textContent=statisticDisplay(table,label,columnIndex,kind);});}
+function showSectionError(tbodyId,message){renderPickTable(tbodyId,[],message);}
+function setDataStatus(state,message){const dot=$('data-dot');dot.classList.remove('online','error');if(state==='online')dot.classList.add('online');if(state==='error')dot.classList.add('error');$('data-status').textContent=message;}
+function sortNewestFirst(rows){return [...rows].reverse();}
+let isRefreshing=false;
+async function refreshAllData(){if(isRefreshing)return;isRefreshing=true;const refreshButton=$('refresh-data');refreshButton.disabled=true;refreshButton.textContent='UPDATING…';setDataStatus('loading','UPDATING PERFORMANCE DATA');const results=await Promise.allSettled([fetchSheet(SHEET_CONFIG.tabs.free),fetchSheet(SHEET_CONFIG.tabs.vip),fetchSheet(SHEET_CONFIG.tabs.statistics)]);let successCount=0;const errors=[];
+ if(results[0].status==='fulfilled'){const freeRows=mapPickRows(results[0].value);renderPickTable('free-current-body',sortNewestFirst(freeRows).slice(0,20),'No free selections are currently published. Please check back soon.');successCount++;}else{errors.push(`FREE PICKS: ${results[0].reason.message||'Unable to load'}`);showSectionError('free-current-body','Free selections are temporarily unavailable. Please try again later.');}
+ if(results[1].status==='fulfilled'){const vipRows=mapPickRows(results[1].value);const completedVip=sortNewestFirst(vipRows.filter((row)=>FINAL_STATUSES.has(row.statusKey)));renderPickTable('vip-latest-body',completedVip.slice(0,SHEET_CONFIG.latestVipCount),'No completed VIP results are available yet.');renderPickTable('vip-archive-body',completedVip,'No completed VIP results are available yet.');successCount++;}else{errors.push(`VIP PICKS: ${results[1].reason.message||'Unable to load'}`);showSectionError('vip-latest-body','VIP results are temporarily unavailable.');showSectionError('vip-archive-body','The VIP results archive is temporarily unavailable.');}
+ if(results[2].status==='fulfilled'){renderStatistics(results[2].value);successCount++;}else{errors.push(`STATISTICS: ${results[2].reason.message||'Unable to load'}`);['vip-stat-success','vip-stat-roi','vip-stat-odds','vip-stat-stake'].forEach((id)=>{$(id).textContent='—';});}
+ const now=new Date();$('last-updated').textContent=`Last update: ${now.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})}`;if(successCount===3)setDataStatus('online','PERFORMANCE DATA CONNECTED');else if(successCount>0){setDataStatus('error',`PARTIAL DATA · ${successCount}/3 SHEETS LOADED`);console.warn('StrikeLikeMike data warnings:',errors);}else{setDataStatus('error','DATA CONNECTION UNAVAILABLE · PLEASE RETRY');console.error('StrikeLikeMike could not load public Google Sheets:',errors);}refreshButton.disabled=false;refreshButton.textContent='REFRESH DATA';isRefreshing=false;
 }
-
-function rawCellValue(row, index) {
-  const cell = row && Array.isArray(row.c) ? row.c[index] : null;
-  return cell && cell.v !== undefined && cell.v !== null ? cell.v : '';
-}
-
-function dateCellValue(row, index) {
-  const cell = row && Array.isArray(row.c) ? row.c[index] : null;
-  if (!cell) return '';
-  if (cell.f !== undefined && cell.f !== null && String(cell.f).trim() !== '') return String(cell.f).trim();
-  const value = cell.v;
-  if (typeof value === 'string') {
-    const match = value.match(/^Date\((\d{4}),(\d{1,2}),(\d{1,2})\)$/);
-    if (match) {
-      const date = new Date(Number(match[1]), Number(match[2]), Number(match[3]));
-      return new Intl.DateTimeFormat(undefined, { day: '2-digit', month: 'short', year: 'numeric' }).format(date);
-    }
-  }
-  if (typeof value === 'number' && Number.isFinite(value)) {
-    // Google Sheets date serials use 1899-12-30 as their epoch.
-    const date = new Date(Date.UTC(1899, 11, 30) + value * 86400000);
-    return new Intl.DateTimeFormat(undefined, { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(date);
-  }
-  return value === undefined || value === null ? '' : String(value).trim();
-}
-
-function parseGvizResponse(responseText) {
-  const firstBrace = responseText.indexOf('{');
-  const lastBrace = responseText.lastIndexOf('}');
-  if (firstBrace < 0 || lastBrace <= firstBrace) {
-    throw new Error('Google Sheets returned an unexpected response.');
-  }
-  let payload;
-  try {
-    payload = JSON.parse(responseText.slice(firstBrace, lastBrace + 1));
-  } catch (error) {
-    throw new Error('Could not read the Google Sheets response.');
-  }
-  if (payload.status && payload.status !== 'ok') {
-    const reason = payload.errors && payload.errors[0] && payload.errors[0].detailed_message;
-    throw new Error(reason || 'Google Sheets reported a data error.');
-  }
-  if (!payload.table || !Array.isArray(payload.table.rows)) {
-    throw new Error('The requested Google Sheets tab was not found or has no readable table.');
-  }
-  return payload.table;
-}
-
-async function fetchSheet(tabName) {
-  const url = new URL(`https://docs.google.com/spreadsheets/d/${SHEET_CONFIG.spreadsheetId}/gviz/tq`);
-  url.searchParams.set('tqx', 'out:json');
-  url.searchParams.set('headers', '1');
-  url.searchParams.set('sheet', tabName);
-
-  const response = await fetch(url.toString(), { method: 'GET', cache: 'no-store' });
-  if (!response.ok) throw new Error(`Google Sheets request failed (${response.status}).`);
-  const responseText = await response.text();
-  return parseGvizResponse(responseText);
-}
-
-function normalizeStatus(value) {
-  return String(value || '').trim().toLowerCase();
-}
-
-function hasPickData(row) {
-  return Boolean(row.game || row.pick || row.league);
-}
-
-function mapPickRows(table) {
-  return table.rows.map((row, index) => ({
-    date: dateCellValue(row, 0),
-    league: cellValue(row, 1),
-    game: cellValue(row, 2),
-    pick: cellValue(row, 3),
-    odds: cellValue(row, 4),
-    stake: cellValue(row, 5),
-    result: cellValue(row, 6),
-    status: cellValue(row, 7),
-    profit: cellValue(row, 8),
-    statusKey: normalizeStatus(cellValue(row, 7)),
-    sheetOrder: index
-  })).filter(hasPickData);
-}
-
-function createCell(text) {
-  const td = document.createElement('td');
-  td.textContent = text || '—';
-  return td;
-}
-
-function makeStatusCell(status) {
-  const td = document.createElement('td');
-  const badge = document.createElement('span');
-  const key = normalizeStatus(status);
-  badge.className = 'status-badge ' + (
-    key === 'won' ? 'status-won' :
-    key === 'lost' ? 'status-lost' :
-    key === 'pending' ? 'status-pending' :
-    key === 'void' ? 'status-void' : 'status-other'
-  );
-  badge.textContent = status || 'Pending';
-  td.appendChild(badge);
-  return td;
-}
-
-function renderPickTable(tbodyId, rows, emptyMessage) {
-  const tbody = $(tbodyId);
-  tbody.replaceChildren();
-  if (!rows.length) {
-    const tr = document.createElement('tr');
-    const td = document.createElement('td');
-    td.colSpan = 7;
-    td.className = 'empty';
-    td.textContent = emptyMessage;
-    tr.appendChild(td);
-    tbody.appendChild(tr);
-    return;
-  }
-
-  rows.forEach((row) => {
-    const tr = document.createElement('tr');
-    tr.appendChild(createCell(row.date));
-    tr.appendChild(createCell(row.league));
-    tr.appendChild(createCell(row.game));
-    tr.appendChild(createCell(row.pick));
-    tr.appendChild(createCell(row.odds));
-    tr.appendChild(createCell(row.result));
-    tr.appendChild(makeStatusCell(row.status));
-    tbody.appendChild(tr);
-  });
-}
-
-function normalizeStatLabel(label) {
-  return String(label || '').toLowerCase().replace(/[^a-z]/g, '');
-}
-
-function findStatisticRow(table, wantedLabel) {
-  const wanted = normalizeStatLabel(wantedLabel);
-  return table.rows.find((row) => normalizeStatLabel(cellValue(row, 0)) === wanted) || null;
-}
-
-function formatFallbackStatistic(value, kind) {
-  if (value === '' || value === null || value === undefined) return '—';
-  const number = Number(value);
-  if (!Number.isFinite(number)) return String(value);
-  if (kind === 'percent') {
-    const percent = Math.abs(number) <= 1 ? number * 100 : number;
-    return `${percent.toFixed(2)}%`;
-  }
-  if (kind === 'units') return `${number.toFixed(2)} units`;
-  if (kind === 'odds') return number.toFixed(2);
-  if (kind === 'stake') return `${number.toFixed(2)} units`;
-  if (kind === 'count') return String(Math.round(number));
-  return String(value);
-}
-
-function statisticDisplay(table, label, columnIndex, kind) {
-  const row = findStatisticRow(table, label);
-  if (!row) return '—';
-  const formatted = cellValue(row, columnIndex);
-  if (formatted !== '') {
-    // Google Sheets' formatted value preserves its percentage/decimal display.
-    if (kind === 'units' && !/units?/i.test(formatted) && Number.isFinite(Number(rawCellValue(row, columnIndex)))) {
-      return `${formatted} units`;
-    }
-    if (kind === 'stake' && !/units?/i.test(formatted) && Number.isFinite(Number(rawCellValue(row, columnIndex)))) {
-      return `${formatted} units`;
-    }
-    return formatted;
-  }
-  return formatFallbackStatistic(rawCellValue(row, columnIndex), kind);
-}
-
-function renderStatistics(table) {
-  const mappings = [
-    ['vip-stat-success', 'Success Rate', 2, 'percent'],
-    ['vip-stat-roi', 'ROI', 2, 'percent'],
-    ['vip-stat-odds', 'Average Odds', 2, 'odds'],
-    ['vip-stat-stake', 'Average Stake', 2, 'stake']
-  ];
-  mappings.forEach(([elementId, label, columnIndex, kind]) => {
-    $(elementId).textContent = statisticDisplay(table, label, columnIndex, kind);
-  });
-}
-
-function showSectionError(tbodyId, message) {
-  renderPickTable(tbodyId, [], message);
-}
-
-function setDataStatus(state, message) {
-  const dot = $('data-dot');
-  dot.classList.remove('online', 'error');
-  if (state === 'online') dot.classList.add('online');
-  if (state === 'error') dot.classList.add('error');
-  $('data-status').textContent = message;
-}
-
-function sortNewestFirst(rows) {
-  return [...rows].reverse();
-}
-
-let isRefreshing = false;
-async function refreshAllData() {
-  if (isRefreshing) return;
-  isRefreshing = true;
-  const refreshButton = $('refresh-data');
-  refreshButton.disabled = true;
-  refreshButton.textContent = 'UPDATING…';
-  setDataStatus('loading', 'UPDATING PERFORMANCE DATA');
-
-  const results = await Promise.allSettled([
-    fetchSheet(SHEET_CONFIG.tabs.free),
-    fetchSheet(SHEET_CONFIG.tabs.vip),
-    fetchSheet(SHEET_CONFIG.tabs.statistics)
-  ]);
-
-  let successCount = 0;
-  const errors = [];
-
-  if (results[0].status === 'fulfilled') {
-    const freeRows = mapPickRows(results[0].value);
-    // Google Sheets rows are maintained in chronological order; reverse them
-    // to show the newest entries first, regardless of their result status.
-    const latestFree = sortNewestFirst(freeRows).slice(0, 20);
-    renderPickTable('free-current-body', latestFree, 'No free selections are currently published. Please check back soon.');
-    successCount++;
-  } else {
-    errors.push(`FREE PICKS: ${results[0].reason.message || 'Unable to load'}`);
-    showSectionError('free-current-body', 'Free selections are temporarily unavailable. Please try again later.');
-  }
-
-  if (results[1].status === 'fulfilled') {
-    const vipRows = mapPickRows(results[1].value);
-    // Security-by-design: publish only rows explicitly marked Won, Lost or Void.
-    // Pending, blank and unrecognized statuses are never shown on the public site.
-    const completedVip = sortNewestFirst(vipRows.filter((row) => FINAL_STATUSES.has(row.statusKey)));
-    renderPickTable('vip-latest-body', completedVip.slice(0, SHEET_CONFIG.latestVipCount), 'No completed VIP results are available yet.');
-    renderPickTable('vip-archive-body', completedVip, 'No completed VIP results are available yet.');
-    successCount++;
-  } else {
-    errors.push(`VIP PICKS: ${results[1].reason.message || 'Unable to load'}`);
-    showSectionError('vip-latest-body', 'VIP results are temporarily unavailable.');
-    showSectionError('vip-archive-body', 'The VIP results archive is temporarily unavailable.');
-  }
-
-  if (results[2].status === 'fulfilled') {
-    renderStatistics(results[2].value);
-    successCount++;
-  } else {
-    errors.push(`STATISTICS: ${results[2].reason.message || 'Unable to load'}`);
-    ['vip-stat-success','vip-stat-roi','vip-stat-odds','vip-stat-stake']
-      .forEach((id) => { $(id).textContent = '—'; });
-  }
-
-  const now = new Date();
-  $('last-updated').textContent = `Last update: ${now.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}`;
-  if (successCount === 3) {
-    setDataStatus('online', 'PERFORMANCE DATA CONNECTED');
-  } else if (successCount > 0) {
-    setDataStatus('error', `PARTIAL DATA · ${successCount}/3 SHEETS LOADED`);
-    console.warn('StrikeLikeMike data warnings:', errors);
-  } else {
-    setDataStatus('error', 'DATA CONNECTION UNAVAILABLE · PLEASE RETRY');
-    console.error('StrikeLikeMike could not load public Google Sheets:', errors);
-  }
-
-  refreshButton.disabled = false;
-  refreshButton.textContent = 'REFRESH DATA';
-  isRefreshing = false;
-}
-
-$('refresh-data').addEventListener('click', refreshAllData);
-refreshAllData();
-window.setInterval(refreshAllData, SHEET_CONFIG.refreshIntervalMs);
+$('refresh-data').addEventListener('click',refreshAllData);refreshAllData();window.setInterval(refreshAllData,SHEET_CONFIG.refreshIntervalMs);
 </script>
 </body>
 </html>
